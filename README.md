@@ -2,7 +2,7 @@
 
 英単語学習アプリ。画面は単一HTMLファイルで動作し、外部依存を持たない。学習履歴は端末内の `localStorage` に保持し、同期コードで繋いだ場合だけ同期 API（`api/sync.js`）を通じて端末間で揃える。
 
-公開版: https://lexicon-ecru-one.vercel.app/
+公開版: https://lexicon-8ot.pages.dev/
 
 ## 設計
 
