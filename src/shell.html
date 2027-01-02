@@ -1,0 +1,79 @@
+<div id="app">
+  <div id="top">
+    <button id="homeBtn" data-gohome aria-label="ホームへ戻る"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 3.5L6 10l6.5 6.5"/></svg><span class="w">LEXICON</span><span class="b">ホーム</span></button>
+    <button id="shelfBtn" aria-label="本棚を開く（頁・デッキ・経路の選択）"><span id="shelfTxt"></span></button>
+    <span id="faceName"></span>
+    <button id="findBtn" class="icon-btn" aria-label="語を検索する"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="M12.5 12.5l4.75 4.75"/></svg></button>
+    <button id="muteBtn" class="icon-btn" aria-label="音声のオン/オフ" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.75 7.25h3.5l4.5-3.75v13l-4.5-3.75h-3.5z"/><path class="wave" d="M13.25 7.25a3.9 3.9 0 0 1 0 5.5M15.75 4.75a7.4 7.4 0 0 1 0 10.5"/><path class="x" d="M13.5 7.5l4.5 5M18 7.5l-4.5 5"/></svg></button>
+    <button id="menuBtn" class="icon-btn" aria-label="メニューを開く"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
+  </div>
+  <div id="warnBar"></div>
+  <div id="spine" aria-hidden="true"></div>
+  <div id="stage">
+    <main id="vHome"></main>
+    <main id="vBook" class="hide"></main>
+    <main id="vGram" class="hide"></main>
+    <main id="vListen" class="hide"></main>
+    <main id="vRead" class="hide"></main>
+    <main id="vList" class="hide">
+      <div id="listHead"></div>
+      <input id="q" class="search" placeholder="検索（英語・日本語）" autocomplete="off">
+      <div id="rows"></div>
+    </main>
+    <main id="vSet" class="hide">
+      <div class="sec"><h2>学習設定</h2></div>
+      <div class="fields">
+        <label class="field"><span>1日にめくる復習の頁数の上限</span><input type="number" id="cPpd" min="1" max="40" inputmode="numeric"></label>
+        <label class="field"><span>1日に開く新しい頁の数（1頁＝10語）</span><input type="number" id="cNpp" min="0" max="20" inputmode="numeric"></label>
+        <label class="field"><span>出題方向</span>
+          <select id="cMode"><option value="e2j">英語 → 日本語（標準）</option><option value="j2e">日本語 → 英語（高負荷）</option></select>
+        </label>
+        <label class="field"><span>意味を開いたときに自動で発音する</span><input type="checkbox" id="cTts"></label>
+        <label class="field"><span>読み上げの声（この端末だけの設定）</span><select id="cVoice"></select></label>
+        <div class="field col"><button class="b2" id="cVoiceTest">この声で試聴する</button><p class="note" id="cVoiceNote"></p></div>
+        <label class="field"><span>ホームの本を立体で描く（この端末だけの設定）</span><input type="checkbox" id="cGl"></label>
+        <div class="field"><span>画面の色（この端末だけの設定）</span><div class="seg" id="cTheme" role="group" aria-label="画面の色"><button data-th="auto">端末に合わせる</button><button data-th="light">明</button><button data-th="dark">暗</button></div></div>
+        <label class="field"><span>頁の最後に、✕を付けなかった語の確認の問いを出す</span><input type="checkbox" id="cChk"></label>
+        <label class="field"><span>出題を全デッキで混ぜる（今日の頁）</span><input type="checkbox" id="cMix"></label>
+        <div class="field col"><span class="field-k">新しい語の配分<span class="lab">0＝新規は出さない。復習は配分に関わらず出る</span></span><div class="mixbar" id="cMixW"></div></div>
+        <div class="field col"><span class="field-k">本に含める範囲<span class="lab" id="cLvlDeck"></span></span><div class="lvlbar" id="cLvls"></div></div>
+      </div>
+      <div class="sec"><h2>知識の見立て</h2></div>
+      <div id="knowBox"></div>
+      <div class="sec"><h2>同期</h2><span class="sec-meta" id="syncMeta"></span></div>
+      <div id="syncBox"></div>
+      <div class="sec"><h2>データ</h2></div>
+      <div class="actions">
+        <button class="b2" id="bExp">進捗をJSONで書き出す</button>
+        <label class="b2">進捗JSONを読み込む<input type="file" id="bImp" accept=".json" style="display:none"></label>
+        <button class="b2 danger" id="bReset">このデッキの進捗をリセットする</button>
+      </div>
+      <div class="sec"><h2>使い方</h2></div>
+      <p class="note">
+        ・<b>頁</b>：本の語順は固定で、10語が1頁。意味は伏せてあり、開くまでの時間は自動で測られ、遅かった語は早めに戻る。<br>
+        ・<b>✕</b>：分からなかった語にだけ付ける。何もしなければ「知っていた」とみなす。付けた語は頁の最後にもう一度見る。<br>
+        ・<b>今日の頁</b>：要復習の語が多い頁から、上限まで。溢れた分は黙って明日へ回る。間隔の計算（SM-2系）は裏で動き、頁の選び方にだけ効く。<br>
+        ・<b>周</b>：本を最後まで通す単位。全頁を1回めくると次の周になる。<br>
+        ・<b>同期</b>：同期コードで繋いだ端末どうしは、語ごとに新しい方の記録を採って揃う。印とメモも同期される。<br>
+        ・<b>Part 5・聴解・速読</b>：目次から一区切りを選び、解いてから丸付けする。✕と△の付いた所だけを解き直せる。<br>
+        ・<b>Part 5 の本番形式</b>：30問（短縮版は10問）を時間を測って解き、最後にまとめて丸付けする。分野ごとの正答数と時間が残る。<br>
+        ・<b>語帯</b>：ホームの「目標まで」は NGSL・TSL・NAWL 1.2（Browne ほか、CC BY-SA 4.0）の語表による。
+      </p>
+    </main>
+  </div>
+  <div id="pbar" class="hide"><button id="pSub"></button><button id="pMain"></button></div>
+  <div id="bar" class="hide">
+    <button id="bPrev" aria-label="前の頁"></button>
+    <button id="bMain"></button>
+    <button id="bNext" aria-label="次の頁"></button>
+  </div>
+  <nav id="tabs" aria-label="主な移動">
+    <button data-tab="home" aria-label="ホーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4l8 7.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.2H9v5.2H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>ホーム</span></button>
+    <button data-tab="learn" aria-label="今日の頁を学ぶ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.2 5 7.6 4.5 4.5 4.8v12.9c3.1-.3 5.7.2 7.5 1.8 1.8-1.6 4.4-2.1 7.5-1.8V4.8c-3.1-.3-5.7.2-7.5 1.7zM12 6.5v13"/></svg><span>学ぶ</span></button>
+    <button data-tab="shelf" aria-label="本棚"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4v15h-4zM10 4.5h4v15h-4zM16.2 6.2l3.6-.9 2.6 13.2-3.6.9z" transform="translate(-1.5 0)"/></svg><span>本棚</span></button>
+    <button data-tab="drill" aria-label="練習"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14M5 12h14M5 18.5h8"/><path d="m16.5 17.5 1.7 1.7 3-3.4"/></svg><span>練習</span></button>
+    <button data-tab="set" aria-label="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>設定</span></button>
+  </nav>
+</div>
+<div id="toast" role="status" hidden></div>
+<div id="sheet" hidden role="dialog" aria-modal="true"><div id="sheetIn"><div id="sheetBody"></div></div></div>

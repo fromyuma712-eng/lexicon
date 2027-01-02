@@ -1,0 +1,10 @@
+Copyright (c) 2026 fromyuma712-eng. All rights reserved.
+
+閲覧と、学習のための利用は自由です。再配布は認めません。
+You may read this repository and use it for your own study. Redistribution is not permitted.
+
+この許諾は、次の部分には適用しません。各々の条件に従います。
+This notice does not apply to the following, which carry their own terms:
+- src/data/core.js, src/data/plus.js, src/data/bands.js と生成物の該当部分: CC BY-SA 4.0 (LICENSE-DATA.md)
+- third_party/ の条文が対象とする書体
+- src/LICENSE-astro-structural.txt が対象とする画面の土台
