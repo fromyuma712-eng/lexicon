@@ -1,0 +1,12 @@
+name: 機能の提案 / Feature request
+description: ほしい機能、変えたい動き
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: 困っていること / Problem
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 提案 / Proposal

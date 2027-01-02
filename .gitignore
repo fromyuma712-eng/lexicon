@@ -1,3 +1,7 @@
+.DS_Store
 node_modules/
-.vercel/
+__pycache__/
+wrangler.toml
+.sync_admin_key
 .env*
+.wrangler/

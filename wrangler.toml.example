@@ -1,0 +1,8 @@
+name = "lexicon"
+pages_build_output_dir = "public"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lexicon-sync"
+database_id = "（自分の D1 の ID に置き換える）"

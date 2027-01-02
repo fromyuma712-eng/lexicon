@@ -1,0 +1,21 @@
+name: 不具合の報告 / Bug report
+description: 動かない、結果がおかしい
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: 起きたこと / What happened
+      description: 権利や個人情報のある画像・本文は貼らないでください。
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 再現の手順 / Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: 環境 / Environment
+      placeholder: Pixel 8a / Chrome 131
+    validations:
+      required: true
